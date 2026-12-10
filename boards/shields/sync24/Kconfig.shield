@@ -6,3 +6,6 @@ config SHIELD_SYNC24_LEFT
 
 config SHIELD_SYNC24_RIGHT
     def_bool $(shields_list_contains,sync24_right)
+
+config SHIELD_SYNC24_DONGLE
+    def_bool $(shields_list_contains,sync24_dongle)
