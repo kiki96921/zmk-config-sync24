@@ -5,13 +5,35 @@ if SHIELD_SYNC24_LEFT
 
 config ZMK_KEYBOARD_NAME
     default "SYNC24"
-    
+
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
 
 endif
 
-if SHIELD_SYNC24_LEFT || SHIELD_SYNC24_RIGHT
+# ドングル (キーなしの central)。左右の両方が peripheral としてつながる
+if SHIELD_SYNC24_DONGLE
+
+config ZMK_KEYBOARD_NAME
+    default "SYNC24"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+# 左 + 右 の 2 台
+config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+    default 2
+
+# peripheral 2 台 + BT プロファイル 5 個
+config BT_MAX_CONN
+    default 7
+
+config BT_MAX_PAIRED
+    default 7
+
+endif
+
+if SHIELD_SYNC24_LEFT || SHIELD_SYNC24_RIGHT || SHIELD_SYNC24_DONGLE
 
 config ZMK_SPLIT
     default y
